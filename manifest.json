@@ -1,0 +1,63 @@
+{
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5aLYh6THSTCb+c3DaEQ7snchbijzE/ZM+fp60lRQB8aIEKahkWRxy8//Rr+gUSFP21QaMDaPLW5UN585M4yRKEte94EGXsgLrwoCDxn8cSChvti1jxdwln0SPeAAHmBcpPJquOuqg3HQd17uenA9liHI1w4gW6lwJ6moOW7Tqh0e2AQHlUvaz5ay1KgC4tPKTIezNCpt+yTnuM7w5xZ0XDDNCU1GHkYirMQtnnU8CQShDXnMovLqNwAtF88sjz2FQ+yGSkmb04WpcZCuXGTKo/lmpcC+3wpWBaHyh7+Ll5rNzWIM7DrZJ77nFgkVR9RwR1MEcYxrXWVM3Z5tHyc5wwIDAQAB",
+  "manifest_version": 3,
+  "name": "SecureMail",
+  "description": "Real-time phishing/spam detection in Outlook Web (Office 365 & Outlook.com)",
+  "version": "1.0.0",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yourextension@example.com",
+      "strict_min_version": "115.0"
+    }
+  },
+
+  "permissions": [
+    "storage",
+    "notifications",
+    "scripting",
+    "identity",
+    "downloads",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.live.com/*",
+    "https://graph.microsoft.com/*",
+    "https://login.microsoftonline.com/*",
+    "https://outlook-phishing-backend.vercel.app/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.live.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SecureMail"
+  }
+}

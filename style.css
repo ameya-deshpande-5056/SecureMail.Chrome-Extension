@@ -1,0 +1,28 @@
+.threat-badge {
+  padding: 3px 6px;
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-right: 8px;
+}
+
+/* toaster.css */
+.meta-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: rgba(50, 50, 50, 0.95);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 9999999;
+  opacity: 0;
+  transition: opacity .2s ease, transform .2s ease;
+  transform: translateY(8px);
+}
+
+.meta-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
